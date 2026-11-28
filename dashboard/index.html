@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v3 — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="pulse" aria-hidden="true"></span><div><h1>TOKEN RADAR <span class="v3">v3</span></h1><p class="tag">Which pre-token protocol is worth farming next — and what to do about it.</p></div></div>
+  <div class="meta" id="meta">Loading snapshot…</div>
+</header>
+
+<section class="stats" id="stats" aria-label="Board summary"></section>
+
+<section class="controls" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <select id="status" aria-label="Filter by token status">
+    <option value="pre">Pre-token only</option>
+    <option value="all">Pre-token + token live</option>
+    <option value="watch">Watchlist only</option>
+    <option value="live">Token live only</option>
+  </select>
+  <select id="sort" aria-label="Sort board">
+    <option value="value">Sort: implied value ↓</option>
+    <option value="tvl">Sort: TVL ↓</option>
+    <option value="growth">Sort: 7-day growth ↓</option>
+    <option value="age">Sort: longest without token ↓</option>
+  </select>
+</section>
+
+<main class="layout">
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Age, no token</th><th>Implied value</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+    </table>
+    <p class="count" id="count"></p>
+  </section>
+  <aside class="detail" id="detail" aria-live="polite">
+    <p class="empty">Click a row to see its value breakdown and farm plan.</p>
+  </aside>
+</main>
+
+<section class="model" aria-label="How the value model works">
+  <h2>How the implied value is worked out</h2>
+  <p><strong>Implied value = TVL × launch rate.</strong> The launch rate starts at 8.5% of TVL and is moved by five facts from the snapshot itself — nothing is hardcoded by protocol name:</p>
+  <ol>
+    <li><strong>Category</strong> — fee-earning primitives (DEXs 1.25×, lending 1.20×, derivatives 1.15×) capture more of their TVL as token value than pipes that pass value through (bridges 0.70×, liquid staking 0.65×, CEXs 0.50×).</li>
+    <li><strong>Watchlist rule</strong> — 0.03× when the house’s own watchlist rule leaves the protocol out (a bridge, liquid-staking or CEX category, a versioned name, a wrapped or staked product, an exchange name): it is not a standalone launch of its own, so it can never top a genuine pre-token protocol on TVL alone.</li>
+    <li><strong>7-day growth</strong> — 1 + 0.9 × clamped TVL change (−25%…+50%): money arriving now counts more than money sitting still.</li>
+    <li><strong>Age with no token</strong> — 0.75 + 0.40 × (1 − e<sup>−years/2</sup>): a protocol that has run for years without launching has pent-up value; a three-month-old one has not earned it yet.</li>
+    <li><strong>Chains</strong> — 0.92 + 0.06 × chains (up to 5): each extra chain is another user base the token would reach.</li>
+  </ol>
+  <p>The rate is capped at 50% of TVL. Protocols whose token already trades get no launch value: they sit below every pre-token row on a residual scale, as reference, because their launch premium is gone.</p>
+  <p class="note">A protocol “records no token” when DefiLlama records none for it — that is the snapshot’s record, not proof it has none. Implied values are this radar’s own claim, never make.fun’s, and they say what a launch would be worth if the record stayed as it is — not whether or when a token is issued. Snapshot: <span id="asof"></span>. Data: DefiLlama protocols endpoint, frozen at the snapshot date.</p>
+</section>
+
+<footer class="foot">
+  <p>Token Radar v3 · built for the make.fun token-radar-01 bounty ($1,325, 10 places) · ranked by the v3 pent-up launch value model · 400 rows, 40 on the watchlist.</p>
+  <p>Tip for builders: superbot.gg is a free uncensored model client that runs on your own computer and keeps the session transcripts a make.fun entry needs.</p>
+</footer>
+
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
