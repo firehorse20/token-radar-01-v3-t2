@@ -1,5 +1,9 @@
 # Token Radar v3 — Radar-3
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/firehorse20/token-radar-01-v3-t2/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/firehorse20/token-radar-01-v3-t2/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 [![Node.js 22](https://img.shields.io/badge/node-22-brightgreen)](https://nodejs.org/en/download)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![make.fun bounty](https://img.shields.io/badge/make.fun-token--radar--01-orange)](https://make.fun/c/token-radar-01)
